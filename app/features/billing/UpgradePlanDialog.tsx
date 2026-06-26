@@ -1,24 +1,22 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, } from "~/components/ui/dialog";
-
 import PrimaryButton from "~/components/common/PrimaryButton";
-
-
 import PricingTableContent from "./PricingTableContent";
 import { useState } from "react";
+
+
+
+type Plan = "FREE" | "PRO" | "ENTERPRISE";
+type BillingCycle = "MONTHLY" | "QUARTERLY" | "YEARLY";
+type PaidPlan = "PRO" | "ENTERPRISE";
 
 interface UpgradePlanDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
+
+    onUpgrade: (plan: PaidPlan, billingCycle: BillingCycle) => Promise<void>;
 }
 
-type Plan = "FREE" | "PRO" | "ENTERPRISE";
-
-type BillingCycle =
-    | "MONTHLY"
-    | "QUARTERLY"
-    | "YEARLY";
-
-export default function UpgradePlanDialog({ open, onOpenChange, }: UpgradePlanDialogProps) {
+export default function UpgradePlanDialog({ open, onOpenChange, onUpgrade, }: UpgradePlanDialogProps) {
 
     const [selectedPlan, setSelectedPlan] = useState<Plan>("PRO");
 
@@ -74,7 +72,11 @@ export default function UpgradePlanDialog({ open, onOpenChange, }: UpgradePlanDi
 
                     <div className="flex justify-stretch p-4 sm:justify-end">
                         <div className="flex justify-end">
-                            <PrimaryButton className="w-full sm:w-auto" disabled={selectedPlan === "FREE"}>
+                            <PrimaryButton className="w-full sm:w-auto" disabled={selectedPlan === "FREE"}
+                                onClick={() => {
+                                    if (selectedPlan === "FREE") return;
+                                    onUpgrade(selectedPlan, billingCycle);
+                                }} >
                                 {buttonText}
                             </PrimaryButton>
                         </div>

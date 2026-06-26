@@ -268,15 +268,21 @@ export type CalendarTask = {
 
 // billing types
 export type Plan =
-    | "FREE"
-    | "PRO"
-    | "ENTERPRISE";
+  | "FREE"
+  | "PRO"
+  | "ENTERPRISE";
 
 export type BillingCycle =
-    | "MONTHLY"
-    | "QUARTERLY"
-    | "YEARLY";
+  | "MONTHLY"
+  | "QUARTERLY"
+  | "YEARLY";
 
-export type FeatureValue =
-    | boolean
-    | string;
+export type FeatureValue = | boolean | string;
+
+declare global {
+  interface Window {
+    Razorpay: any;
+  }
+}
+
+export { };

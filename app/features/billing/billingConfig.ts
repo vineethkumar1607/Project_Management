@@ -30,18 +30,18 @@ export const PLANS: PricingPlan[] = [
         id: "PRO",
         name: "Pro",
         description: "Best for growing teams",
-        prices: { MONTHLY: 299, QUARTERLY: 849, YEARLY: 3229, },
-        originalPrices: { MONTHLY: 299, QUARTERLY: 897, YEARLY: 3588, },
-        discounts: { MONTHLY: 0, QUARTERLY: 5, YEARLY: 10, },
+        prices: { MONTHLY: 999, QUARTERLY: 2699, YEARLY: 9999 },
+        originalPrices: { MONTHLY: 999, QUARTERLY: 2997, YEARLY: 11988 },
+        discounts: { MONTHLY: 0, QUARTERLY: 10, YEARLY: 15 },
     },
 
     {
         id: "ENTERPRISE",
         name: "Enterprise",
         description: "For large organizations",
-        prices: { MONTHLY: 999, QUARTERLY: 2699, YEARLY: 10199, },
-        originalPrices: { MONTHLY: 999, QUARTERLY: 2997, YEARLY: 11988, },
-        discounts: { MONTHLY: 0, QUARTERLY: 10, YEARLY: 15, },
+        prices: { MONTHLY: 2999, QUARTERLY: 7999, YEARLY: 29999 },
+        originalPrices: { MONTHLY: 2999, QUARTERLY: 8997, YEARLY: 35988 },
+        discounts: { MONTHLY: 0, QUARTERLY: 10, YEARLY: 17 },
     },
 ];
 

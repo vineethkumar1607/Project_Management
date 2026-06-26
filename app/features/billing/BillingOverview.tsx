@@ -6,9 +6,14 @@ import BillingHistory, { type BillingInvoice } from "./BillingHistory";
 import { invoices } from "./billingConfig";
 import { Card, CardContent } from "~/components/ui/card";
 import { Lock } from "lucide-react";
+import { billingApi } from "./billingApi";
+import toast from "react-hot-toast";
+import { useParams } from "react-router";
+import { loadRazorpayScript } from "~/lib/loadRazorpayScript";
 
 export default function BillingOverview() {
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
+  const { workspaceId } = useParams();
 
   // const handleDownload = (invoice: BillingInvoice) => { window.open(`/api/workspaces/${workspaceId}/billing/invoices/${invoice.id}/download`, "_blank"); };
 
@@ -19,6 +24,58 @@ export default function BillingOverview() {
       "Download invoice:",
       invoice.id
     );
+  };
+
+
+  const handleUpgrade = async (plan: "PRO" | "ENTERPRISE", billingCycle: "MONTHLY" | "QUARTERLY" | "YEARLY") => {
+    if (!workspaceId) {
+      toast.error("Workspace not found");
+      return;
+    }
+
+    try {
+      const result = await billingApi.createSubscription({
+        workspaceId,
+        plan,
+        billingCycle,
+      });
+
+      const loaded = await loadRazorpayScript();
+
+      if (!loaded) {
+        toast.error("Failed to load payment gateway");
+        return;
+      }
+
+      const razorpay = new window.Razorpay({
+        key: result.razorpayKey,
+        subscription_id: result.subscriptionId,
+        name: "PMA",
+        description: `${plan} Subscription`,
+
+        handler: (response: any) => {
+          console.log("PAYMENT SUCCESS", response);
+          toast.success("Payment successful. Waiting for activation.");
+          setIsUpgradeOpen(false);
+        },
+        modal: {
+          ondismiss: () => {
+            console.log("PAYMENT CANCELLED");
+            toast("Payment cancelled");
+          },
+        },
+      });
+
+      razorpay.on("payment.failed", (response: any) => {
+        console.log("PAYMENT FAILED", response);
+      });
+
+      razorpay.open();
+
+    } catch (error: any) {
+      console.error(error);
+      toast.error(error?.response?.data?.message || "Failed to create subscription");
+    }
   };
 
   return (
@@ -69,7 +126,7 @@ export default function BillingOverview() {
           </span>
 
           <img
-             src="/razorpay-logo.svg"
+            src="/razorpay-logo.svg"
             alt="Razorpay"
             className="h-5 w-auto"
           />
@@ -80,9 +137,8 @@ export default function BillingOverview() {
         {isUpgradeOpen && (
           <UpgradePlanDialog
             open={isUpgradeOpen}
-            onOpenChange={
-              setIsUpgradeOpen
-            }
+            onOpenChange={setIsUpgradeOpen}
+            onUpgrade={handleUpgrade}
           />
         )}
       </Suspense>

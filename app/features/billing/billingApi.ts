@@ -8,12 +8,8 @@ export type CreateSubscriptionPayload = {
 
 export const billingApi = {
     createSubscription: async (
-        payload: CreateSubscriptionPayload
-    ) => {
-        const res = await apiClient.post(
-            "/api/billing/subscriptions",
-            payload
-        );
+        payload: CreateSubscriptionPayload ) => {
+        const res = await apiClient.post("/api/billing/subscriptions", payload);
 
         return res.data.data;
     },

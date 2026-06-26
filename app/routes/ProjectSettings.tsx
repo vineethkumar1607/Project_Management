@@ -1,6 +1,6 @@
 // ProjectSettings.tsx
 
-import EmptyState from "~/components/common/EmptyState";
+
 import ErrorState from "~/components/common/ErrorState";
 import ProjectDetailsForm from "~/features/projects/ProjectDetailsForm";
 import ProjectMembers from "~/features/projects/ProjectMembers";
@@ -8,6 +8,7 @@ import DeleteProjectSection from "~/features/projects/DeleteProjectSection";
 import { TextSkeleton } from "~/components/skeletons/TextSkeleton";
 import { useCurrentProject } from "~/features/projects/hooks/useCurrentProject";
 import { useWorkspaceMembers } from "~/features/workspace/hooks/useWorkspaceMembers";
+import EmptyState from "~/components/common/EmptyState";
 
 const ProjectSettings = () => {
   const { project, loading: isLoading, error, } = useCurrentProject();
